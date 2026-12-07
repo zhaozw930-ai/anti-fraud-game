@@ -1,0 +1,582 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #111318;
+  color: #f5f5f5;
+  font-family: "Microsoft YaHei", sans-serif;
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.game-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+.top-bar {
+  height: 55px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #333842;
+  margin-bottom: 18px;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #e4a74c;
+}
+
+.chapter {
+  color: #a5aab5;
+  font-size: 13px;
+}
+
+.game-screen {
+  min-height: 650px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #20242c;
+  position: relative;
+}
+
+
+.scene {
+  min-height: 650px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+
+  background-color: #292d35;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  transition: opacity 0.35s ease,
+              background-image 0.35s ease;
+}
+
+/* 背景暗化，确保文字清晰 */
+.scene-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    0deg,
+    rgba(10, 12, 18, 0.98) 0%,
+    rgba(10, 12, 18, 0.78) 35%,
+    rgba(10, 12, 18, 0.08) 100%
+  );
+}
+
+/* 场景切换动画 */
+.scene.fade-out {
+  opacity: 0;
+}
+
+.scene.fade-in {
+  opacity: 1;
+}
+
+/* 手机来电界面动画 */
+.phone-screen {
+  animation: phoneAppear 0.5s ease;
+}
+
+@keyframes phoneAppear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* 选择按钮动画 */
+.choice-btn {
+  animation: choiceAppear 0.3s ease both;
+}
+
+@keyframes choiceAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.dialogue-panel {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 30px 36px;
+  min-height: 230px;
+  background: rgba(17, 20, 27, 0.92);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.speaker {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 5px;
+  background: #c18b42;
+  color: white;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.dialogue {
+  font-size: 16px;
+  line-height: 2;
+  color: #eeeeef;
+  min-height: 65px;
+  white-space: pre-line;
+}
+
+.next-btn {
+  display: block;
+  margin-top: 20px;
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid #c18b42;
+  color: #e8b96e;
+  padding: 10px 25px;
+  border-radius: 5px;
+}
+
+.next-btn:hover {
+  background: #c18b42;
+  color: white;
+}
+
+.choice-panel {
+  background: #20242c;
+  padding: 25px;
+  border-top: 1px solid #383e49;
+}
+
+.choice-title {
+  color: #aab0bd;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.choice-btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin: 10px 0;
+  text-align: left;
+  border: 1px solid #454c59;
+  border-radius: 7px;
+  color: #f1f1f1;
+  background: #292e38;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.choice-btn:hover {
+  border-color: #d6a153;
+  background: #37343a;
+  transform: translateX(4px);
+}
+
+.phone-screen {
+  position: absolute;
+  z-index: 3;
+  top: 45px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  padding: 28px 20px;
+  background: rgba(20, 23, 31, 0.95);
+  border: 1px solid #636b79;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 50px #0008;
+}
+
+.phone-time {
+  font-size: 14px;
+  color: #a9b0bd;
+}
+
+.phone-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  margin: 25px auto 15px;
+  display: grid;
+  place-items: center;
+  background: #3b8065;
+  font-size: 30px;
+}
+
+.phone-name {
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.phone-number {
+  color: #aab0bd;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.ending-panel {
+  padding: 35px;
+  background: #20242c;
+}
+
+.ending-icon {
+  font-size: 45px;
+  color: #e1ad5d;
+  margin-bottom: 15px;
+}
+
+.ending-title {
+  font-size: 27px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.ending-description {
+  color: #d0d3d9;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.review {
+  background: #2b303a;
+  padding: 22px;
+  margin-top: 28px;
+  border-radius: 8px;
+}
+
+.review h3 {
+  color: #e5b568;
+  margin-bottom: 14px;
+}
+
+.review-item {
+  padding: 9px 0;
+  color: #d6d9df;
+  line-height: 1.7;
+}
+
+.restart-btn {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  border: none;
+  background: #bd8842;
+  color: white;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.restart-btn:hover {
+  background: #d5a45f;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #727987;
+  font-size: 11px;
+  margin-top: 20px;
+  padding: 10px 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .game-container {
+    padding: 10px;
+  }
+
+  .game-screen,
+  .scene {
+    min-height: 650px;
+  }
+
+  .dialogue-panel {
+    padding: 24px 20px;
+  }
+
+  .dialogue {
+    font-size: 15px;
+  }
+
+  .choice-panel {
+    padding: 18px;
+  }
+
+  .ending-panel {
+    padding: 24px 18px;
+  }
+
+  .footer {
+    font-size: 9px;
+  }
+}
+
+/* ===== 手机模拟系统 ===== */
+
+.phone-ui {
+  position: absolute;
+  z-index: 5;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 290px;
+  min-height: 460px;
+
+  padding: 20px;
+  border-radius: 28px;
+
+  background: linear-gradient(160deg, #242b39, #10131c);
+  border: 2px solid #596273;
+
+  box-shadow: 0 20px 60px #000a;
+  color: #fff;
+  text-align: center;
+}
+
+.phone-status {
+  display: flex;
+  justify-content: space-between;
+  color: #aeb7c5;
+  font-size: 11px;
+  margin-bottom: 25px;
+}
+
+.phone-view {
+  width: 100%;
+}
+
+.phone-label {
+  color: #aeb7c5;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.phone-avatar {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  margin: 15px auto;
+
+  display: grid;
+  place-items: center;
+
+  background: #48566d;
+  font-size: 32px;
+}
+
+.phone-name {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.phone-number {
+  color: #aeb7c5;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.phone-actions {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 60px;
+}
+
+.phone-action {
+  border: none;
+  background: none;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.phone-action span {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+
+.decline span {
+  background: #dc4545;
+}
+
+.answer span {
+  background: #20a66a;
+}
+
+.phone-action small {
+  font-size: 12px;
+}
+
+/* ===== 拨号键盘 ===== */
+
+.dial-prompt {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #bdc6d3;
+  margin: 15px 0;
+}
+
+.dial-display {
+  min-height: 30px;
+  color: #e6bd75;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.dial-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.dial-pad button {
+  height: 39px;
+  border: 1px solid #495365;
+  border-radius: 8px;
+  background: #303a4b;
+  color: white;
+  font-size: 17px;
+}
+
+.dial-pad button:hover {
+  background: #53647d;
+}
+
+.dial-confirm {
+  width: 100%;
+  padding: 11px;
+  margin-top: 13px;
+  background: #20a66a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+
+/* ===== 通话页面 ===== */
+
+.active-avatar {
+  background: #386e5c;
+}
+
+.call-status {
+  margin-top: 10px;
+  color: #9ca9ba;
+  font-size: 12px;
+}
+
+.call-duration {
+  font-size: 22px;
+  margin: 15px 0;
+}
+
+.hangup-btn {
+  margin-top: 12px;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #dc4545;
+  border: none;
+  color: white;
+  font-size: 22px;
+}
+
+.hangup-btn small {
+  font-size: 10px;
+}
+
+/* 手机界面显示状态 */
+
+.phone-ui.hidden,
+.phone-view.hidden {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .phone-ui {
+    width: min(290px, calc(100% - 30px));
+    top: 15px;
+  }
+}
+
+
+/* ===== 人物立绘 ===== */
+
+.character-area {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 16px;
+  animation: characterIn 0.4s ease;
+}
+
+.character-image {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #c69a59;
+  background: #303541;
+}
+
+.character-caption {
+  color: #e5b568;
+  font-size: 14px;
+}
+
+@keyframes characterIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17191f">
+  <title>来电：3天后停机</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="game-container">
+
+    <!-- 顶部信息 -->
+    <header class="top-bar">
+      <div class="logo">CALLING <span>72H</span></div>
+      <div class="chapter" id="chapter">序章 · 清晨</div>
+    </header>
+
+    <!-- 游戏主体 -->
+    <section class="game-screen">
+
+      <!-- 场景背景 -->
+      <div class="scene" id="scene">
+        <div class="scene-overlay"></div>
+
+       
+<!-- 手机模拟界面 -->
+<div class="phone-ui hidden" id="phone-ui">
+
+  <!-- 状态栏 -->
+  <div class="phone-status">
+    <span>08:15</span>
+    <span>● ● ●  Wi-Fi</span>
+  </div>
+
+  <!-- 来电页面 -->
+  <div id="incoming-view" class="phone-view hidden">
+
+    <div class="phone-label">来电</div>
+
+    <div class="phone-avatar">☎</div>
+
+    <div class="phone-name" id="phone-caller">
+      当地运营商 A
+    </div>
+
+    <div class="phone-number">
+      未知号码
+    </div>
+
+    <div class="phone-actions">
+      <button id="decline-btn" class="phone-action decline">
+        <span>✕</span>
+        <small>拒绝</small>
+      </button>
+
+      <button id="answer-btn" class="phone-action answer">
+        <span>☎</span>
+        <small>接听</small>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- 拨号页面 -->
+  <div id="dial-view" class="phone-view hidden">
+
+    <div class="phone-label">自动语音服务</div>
+
+    <div class="phone-name">请选择服务语言</div>
+
+    <div class="dial-prompt">
+      Please dial 1 for English service.<br>
+      Dial 2 for Chinese service.
+    </div>
+
+    <div class="dial-display" id="dial-display">
+      _
+    </div>
+
+    <div class="dial-pad" id="dial-pad">
+
+      <button data-number="1">1</button>
+      <button data-number="2">2</button>
+      <button data-number="3">3</button>
+
+      <button data-number="4">4</button>
+      <button data-number="5">5</button>
+      <button data-number="6">6</button>
+
+      <button data-number="7">7</button>
+      <button data-number="8">8</button>
+      <button data-number="9">9</button>
+
+      <button data-number="*">*</button>
+      <button data-number="0">0</button>
+      <button data-number="#">#</button>
+
+    </div>
+
+    <button id="dial-confirm" class="dial-confirm">
+      确认拨号
+    </button>
+
+  </div>
+
+  <!-- 通话页面 -->
+  <div id="active-view" class="phone-view hidden">
+
+    <div class="phone-label">正在通话</div>
+
+    <div class="phone-avatar active-avatar">☎</div>
+
+    <div class="phone-name" id="active-caller">
+      当地运营商 A
+    </div>
+
+    <div class="call-status" id="call-status">
+      已接通
+    </div>
+
+    <div class="call-duration" id="call-duration">
+      00:00
+    </div>
+
+    <button id="hangup-btn" class="hangup-btn">
+      ✕<br>
+      <small>挂断</small>
+    </button>
+
+  </div>
+
+</div>
+
+
+        <!-- 游戏剧情 -->
+        <div class="dialogue-panel">
+            
+<!-- 电话另一端人物立绘 -->
+<div class="character-area hidden" id="character-area">
+  <img
+    id="character-image"
+    src=""
+    alt="剧情人物"
+    class="character-image"
+  >
+
+  <div class="character-caption" id="character-caption">
+    电话另一端
+  </div>
+</div>
+
+          <div class="speaker" id="speaker">旁白</div>
+          <div class="dialogue" id="dialogue"></div>
+
+          <button class="next-btn hidden" id="next-btn">
+            继续 <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 玩家选择 -->
+      <section class="choice-panel hidden" id="choice-panel">
+        <div class="choice-title">你会怎么做？</div>
+        <div id="choices"></div>
+      </section>
+
+      <!-- 结局 -->
+      <section class="ending-panel hidden" id="ending-panel">
+        <div class="ending-icon" id="ending-icon">✓</div>
+        <div class="ending-title" id="ending-title"></div>
+        <div class="ending-description" id="ending-description"></div>
+
+        <div class="review">
+          <h3>反诈知识复盘</h3>
+          <div id="review-content"></div>
+        </div>
+
+        <button class="restart-btn" onclick="restartGame()">
+          重新开始游戏
+        </button>
+      </section>
+
+    </section>
+
+    <!-- 底部信息 -->
+    <footer class="footer">
+      <span>INTERACTIVE ANTI-FRAUD GAME</span>
+      <span>保护个人信息 · 远离电信诈骗</span>
+    </footer>
+
+<!-- 游戏音频资源 -->
+<audio id="ringtone" src="assets/audio/ringtone.mp3" loop></audio>
+
+<audio id="dial-sound" src="assets/audio/dial.mp3"></audio>
+
+<audio id="connect-sound" src="assets/audio/connect.mp3"></audio>
+
+<audio id="hangup-sound" src="assets/audio/hangup.mp3"></audio>
+
+<audio id="operator-voice" src="assets/audio/operator.mp3"></audio>
+
+<audio id="police-voice" src="assets/audio/police.mp3"></audio>
+
+<audio id="lin-voice" src="assets/audio/lin.mp3"></audio>
+
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
